@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediSync – Notifications</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      background: url("https://media.istockphoto.com/id/1319031310/photo/doctor-writing-a-medical-prescription.jpg?s=1024x1024&w=is&k=20&c=nChrkueWF_kh09Gsm_cjWYAY1BnyQ3XMt9ITykBiIYQ=")
+        no-repeat center center fixed;
+      background-size: cover;
+      min-height: 100vh;
+      font-family: "Poppins", sans-serif;
+      position: relative;
+      padding-top: 80px;
+    }
+
+    /* Overlay */
+    body::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(99, 161, 208, 0.45);
+      backdrop-filter: blur(1px);
+      z-index: 1;
+    }
+
+    .page-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.55);
+      backdrop-filter: blur(16px);
+      border-radius: 18px;
+      padding: 25px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      max-height: 70vh;
+      overflow-y: auto;
+    }
+
+    /* Scrollbar styling */
+    .glass-card::-webkit-scrollbar {
+      width: 6px;
+    }
+    .glass-card::-webkit-scrollbar-thumb {
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 10px;
+    }
+
+    .notif-box {
+      background: rgba(255, 255, 255, 0.8);
+      padding: 15px;
+      border-radius: 12px;
+      border-left: 4px solid #084298;
+      margin-bottom: 15px;
+      position: relative;
+    }
+
+    .notif-title {
+      font-weight: 700;
+      font-size: 16px;
+      color: #084298;
+    }
+
+    .notif-time {
+      font-size: 12px;
+      color: #555;
+      margin-top: 6px;
+    }
+
+    /* DELETE (X) BUTTON */
+    .delete-btn {
+      position: absolute;
+      top: 8px;
+      right: 12px;
+      background: rgba(255, 0, 0, 0.1);
+      border: none;
+      color: red;
+      font-weight: bold;
+      font-size: 18px;
+      border-radius: 50%;
+      width: 26px;
+      height: 26px;
+      cursor: pointer;
+      line-height: 16px;
+      transition: 0.2s;
+    }
+
+    .delete-btn:hover {
+      background: red;
+      color: white;
+    }
+
+  </style>
+</head>
+
+<body>
+
+<div class="page-content">
+  <%- include("menu") %>
+
+  <div class="container mt-4">
+    <h2 class="text-white fw-bold mb-3">Notifications</h2>
+
+    <div class="glass-card">
+
+      <% if (notifications.length === 0) { %>
+        <p class="text-dark text-center">No notifications found.</p>
+      <% } %>
+
+      <% notifications.forEach(function(n) { %>
+  <div class="notif-box" id="notif-<%= n.id %>">
+    <button class="delete-btn" onclick="deleteNotif('<%= n.id %>')">×</button>
+
+    <div class="notif-title">
+      <%= n.title %>
+    </div>
+
+    <div><%= n.message %></div>
+    <div class="notif-time"><%= new Date(n.created_at).toLocaleString() %></div>
+  </div>
+<% }) %>
+
+
+    </div>
+  </div>
+</div>
+
+<script>
+  // AJAX delete request
+  function deleteNotif(id) {
+  // id is now a string
+  fetch(`/notifications/delete/${id}`, { method: "DELETE" })
+    .then(res => res.json())
+    .then(data => {
+      if (data.success) {
+        document.getElementById(`notif-${id}`).remove();
+      }
+    });
+}
+
+</script>
+
+</body>
+</html>

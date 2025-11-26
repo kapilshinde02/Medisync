@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediSync | Contact Us</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    body {
+      background:
+        linear-gradient(rgba(243, 248, 255, 0.70), rgba(243, 248, 255, 0.70)),
+        url("https://media.istockphoto.com/id/1319031310/photo/doctor-writing-a-medical-prescription.jpg?s=1024x1024&w=is&k=20&c=nChrkueWF_kh09Gsm_cjWYAY1BnyQ3XMt9ITykBiIYQ=")
+        no-repeat center center fixed;
+      background-size: cover;
+      font-family: "Poppins", system-ui, Arial;
+      min-height: 100vh;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 160%;
+      background: rgba(99, 161, 208, 0.35);
+      backdrop-filter: blur(1px);
+      z-index: 1;
+    }
+
+    .page-content {
+      position: relative;
+      z-index: 2;
+      padding-top: 95px;
+    }
+
+    .contact-container {
+      max-width: 1100px;
+      background: rgba(255, 255, 255, 0.96);
+      margin: auto;
+      border-radius: 20px;
+      padding: 30px;
+      border: 1px solid rgba(13, 110, 253, 0.15);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.18);
+    }
+
+    .title {
+      font-size: 32px;
+      font-weight: 800;
+      color: #084298;
+      text-align: center;
+    }
+
+    .subtitle {
+      text-align: center;
+      font-size: 16px;
+      color: #345b8c;
+      margin-bottom: 30px;
+    }
+
+    .doctor-img {
+    width: 100%;
+    height: 330px;              /* increased size */
+    object-fit: cover;
+    object-position: top;       /* ensures face stays visible at top */
+    border-radius: 18px;
+    border: 2px solid rgba(8, 66, 152, 0.25);
+}
+
+
+
+    .map-box {
+      width: 100%;
+      height: 260px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px solid #084298;
+      margin-top: 20px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .map-box:hover {
+      transform: scale(1.02);
+    }
+
+    .info-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: #084298;
+      margin-bottom: 10px;
+    }
+
+    .info-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 17px;
+      margin-bottom: 12px;
+    }
+
+    .info-box i {
+      font-size: 24px;
+      color: #084298;
+    }
+    .row {
+    align-items: flex-start !important;
+}
+.map-box {
+    position: relative;
+    width: 100%;
+    height: 260px;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 2px solid #084298;
+    margin-top: 20px;
+    transition: 0.3s;
+}
+
+.map-box:hover {
+    transform: scale(1.02);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+/* Make the entire map clickable */
+.map-link {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 3;
+}
+
+
+  </style>
+</head>
+
+<body>
+
+  <div class="page-content">
+
+    <!-- NAVBAR -->
+    <%- include("menu") %>
+
+    <div class="contact-container mt-3">
+
+      <h2 class="title">Contact Us</h2>
+      <p class="subtitle">Reach out to your trusted clinic anytime</p>
+
+      <div class="row">
+        <!-- LEFT SIDE: IMAGE + MAP -->
+        <div class="col-md-5">
+
+          <!-- DOCTOR IMAGE -->
+          <img src="https://images.pexels.com/photos/5327585/pexels-photo-5327585.jpeg"
+            class="doctor-img" alt="Doctor">
+
+          <!-- GOOGLE MAP -->
+          <!-- GOOGLE MAP (Entire box clickable) -->
+<div class="map-box">
+  <a href="https://www.google.com/maps?q=MediSync+Clinic+Pune" 
+     target="_blank" 
+     class="map-link"></a>
+
+  <iframe
+    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3783.3129234745!2d73.85674381505576!3d18.52043068740988!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2c06da95df9c7%3A0x9a60360fb99be89!2sPune%2C+Maharashtra!5e0!3m2!1sen!2sin!4v1709059000000"
+    width="100%"
+    height="260"
+    style="border:0; pointer-events: none;"
+    allowfullscreen
+    loading="lazy">
+  </iframe>
+</div>
+
+        </div>
+
+        <!-- RIGHT SIDE: INFO -->
+        <div class="col-md-7">
+
+          <p class="info-title">Clinic Details</p>
+
+          <div class="info-box">
+            <i class="bi bi-person-circle"></i>
+            <span><strong>Doctor:</strong> Dr. Sachin Roundal</span>
+          </div>
+
+          <div class="info-box">
+            <i class="bi bi-award-fill"></i>
+            <span><strong>Degree:</strong> MBBS, MD (General Medicine)</span>
+          </div>
+
+          <div class="info-box">
+            <i class="bi bi-heart-pulse-fill"></i>
+            <span><strong>Specialization:</strong> General Physician & Family Doctor</span>
+          </div>
+
+          <div class="info-box">
+            <i class="bi bi-telephone-fill"></i>
+            <span><strong>Mobile:</strong>
+              <a href="tel:+919999999999" style="text-decoration:none;">+91 99999 99999</a>
+            </span>
+          </div>
+
+          <div class="info-box">
+            <i class="bi bi-geo-alt-fill"></i>
+            <span><strong>Address:</strong> MediSync Clinic, Pune, Maharashtra</span>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</body>
+
+</html>

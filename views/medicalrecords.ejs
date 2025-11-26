@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediSync | Medical Records</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    /* SAME BACKGROUND STYLE AS HOME PAGE */
+    body {
+      background: url("https://media.istockphoto.com/id/1319031310/photo/doctor-writing-a-medical-prescription.jpg?s=1024x1024&w=is&k=20&c=nChrkueWF_kh09Gsm_cjWYAY1BnyQ3XMt9ITykBiIYQ=")
+        no-repeat center center fixed;
+      background-size: cover;
+      min-height: 100vh;
+      margin: 0;
+      font-family: "Poppins", system-ui, Arial;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* SAME BLUE OVERLAY & BLUR AS HOME PAGE */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 160%;
+      background: rgba(99, 161, 208, 0.45);
+      backdrop-filter: blur(1px);
+      z-index: 1;
+    }
+
+    /* CONTENT ABOVE OVERLAY */
+    .page-content {
+      position: relative;
+      z-index: 2;
+      padding-top: 90px; /* same spacing as home page to avoid navbar overlap */
+    }
+
+    /* PAGE WRAPPER (same width and spacing as home page cards) */
+    .records-wrapper {
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(4px) saturate(1.02);
+      border-radius: 14px;
+      max-width: 1100px;
+      margin: auto;
+      padding: 32px;
+      border: 1px solid rgba(13,110,253,0.08);
+      box-shadow: 0 8px 22px rgba(0,0,0,0.10);
+    }
+
+    /* SECTION TITLE */
+    h1, .section-title {
+      color: #084298;
+      font-weight: 800;
+      text-align: center;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.25);
+    }
+
+    p.text-secondary {
+      text-align: center;
+      font-size: 15px;
+      color: #345b8c !important;
+      margin-top: -5px;
+    }
+
+    /* PATIENT CARD STYLE */
+    .patient-card {
+      border-radius: 12px;
+      padding: 20px;
+      background: #ffffff;
+      border: 1px solid rgba(33,37,41,0.08);
+      box-shadow: 0px 4px 12px rgba(0,0,0,0.05);
+    }
+
+    .profile-img {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      border: 3px solid rgba(13,110,253,0.18);
+      object-fit: cover;
+    }
+
+    /* TABLE STYLE */
+    .record-table th {
+      background: linear-gradient(90deg, rgba(13,110,253,0.95), rgba(13,110,253,0.85));
+      color: #fff;
+    }
+
+    .record-table td {
+      background: #ffffff;
+      color: #1d2b39;
+    }
+
+    .card.p-3.shadow-sm {
+      background: #ffffff;
+      border-radius: 14px;
+      border: 1px solid rgba(33,37,41,0.08);
+      box-shadow: 0px 4px 14px rgba(0,0,0,0.08);
+    }
+
+    /* DATE INPUT */
+    .date-input {
+      width: 20vw;
+      max-width: 200px;
+    }
+
+    /* RESPONSIVE FIXES */
+    @media (max-width: 576px) {
+      .records-wrapper { padding: 18px; }
+      .date-input { width: 50vw; }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="page-content">
+  <!-- NAVBAR -->
+  <%- include("menu") %>
+
+  <!-- CONTENT CONTAINER -->
+  <div class="records-wrapper">
+
+    <h1>Medical Records</h1>
+    <p class="text-secondary">View and manage patient medical history</p>
+
+    <!-- SEARCH BAR -->
+    <div class="card p-3 shadow-sm mt-3">
+      <div class="row g-2">
+        <div class="col-md-10">
+          <input type="text" id="searchInput" class="form-control"
+                 placeholder="Enter Patient ID / Name / Phone">
+        </div>
+        <div class="col-md-2 d-grid">
+          <button class="btn btn-primary">Search</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PATIENT OVERVIEW -->
+    <div class="patient-card mt-4">
+      <div class="row align-items-center">
+        <div class="col-md-2 text-center">
+          <img src="https://cdn-icons-png.flaticon.com/512/847/847969.png" class="profile-img">
+        </div>
+        <div class="col-md-10">
+          <p class="mb-1"><strong>Name:</strong> Nikita Zarekar</p>
+          <p class="mb-1"><strong>Age:</strong> 23</p>
+          <p class="mb-1"><strong>Gender:</strong> Female</p>
+          <p class="mb-1"><strong>Blood Group:</strong> B+</p>
+          <p class="mb-1"><strong>Last Visit:</strong> 12 Jan 2025</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- MEDICAL RECORD HISTORY -->
+    <h3 class="section-title mt-4">Medical Record History</h3>
+
+    <div class="row mb-3 mt-2">
+      <div class="col-12 d-flex justify-content-end align-items-center">
+        <label for="recordDate" class="me-2">Date</label>
+        <input id="recordDate" type="date" class="form-control date-input">
+      </div>
+    </div>
+
+    <!-- TABLE -->
+    <table class="table table-bordered record-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Symptoms</th>
+          <th>Diagnosis</th>
+          <th>Prescription</th>
+          <th>Date</th>
+          <th>Report</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>101</td>
+          <td>Nikita Zarekar</td>
+          <td>High fever, chills</td>
+          <td>Fever</td>
+          <td>Paracetamol 500mg — 1 tablet every 8 hours for 3 days</td>
+          <td>12 Jan 2025</td>
+          <td><button class="btn btn-sm btn-outline-info">View</button></td>
+        </tr>
+      </tbody>
+    </table>
+
+  </div> <!-- end wrapper -->
+</div> <!-- end page-content -->
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>MediSync - Registration</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* Background image (your chosen Unsplash URL) */
+      body {
+        background: url("https://media.istockphoto.com/id/1319031310/photo/doctor-writing-a-medical-prescription.jpg?s=1024x1024&w=is&k=20&c=nChrkueWF_kh09Gsm_cjWYAY1BnyQ3XMt9ITykBiIYQ=")
+          no-repeat center center fixed;
+        background-size: cover;
+        position: relative;
+        min-height: 100vh;
+      }
+
+      /* dark overlay for readability */
+      body::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(99, 161, 208, 0.45);
+        backdrop-filter: blur(1px);
+        z-index: 1;
+      }
+
+      /* bring page content above overlay */
+      .page-content {
+        position: relative;
+        z-index: 2;
+      }
+
+      /* card animation */
+      .reg-card {
+        animation: slideDown 0.6s ease-out;
+        border-radius: 12px;
+        overflow: hidden;
+      }
+
+      @keyframes slideDown {
+        from {
+          transform: translateY(-30px);
+          opacity: 0;
+        }
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+
+      /* subtle input focus */
+      .form-control:focus {
+        box-shadow: 0 0 0 0.15rem rgba(11, 118, 209, 0.15);
+        border-color: #0b76d1;
+      }
+
+      /* small helper text color */
+      .small-muted {
+        color: #9aa6b2;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="page-content">
+      <!-- include the navbar (menu.ejs) - menu should use your logo path -->
+      <%- include("menu") %>
+
+      <div
+        class="container d-flex align-items-center justify-content-center"
+        style="min-height: 85vh"
+      >
+        <div class="row w-100 justify-content-center">
+          <div class="col-md-7 col-lg-6">
+            <div class="card shadow-lg border-0 reg-card">
+              <div class="card-body p-4">
+                <h3 class="text-center mb-3">Patient Registration</h3>
+
+                <!-- Message -->
+                <p id="msg" class="text-center fw-semibold"></p>
+
+                <form id="regForm" action="javascript:void(0);">
+                  <!-- Name + Gender -->
+                  <div class="row">
+                    <div class="mb-3 col-md-6">
+                      <label class="form-label">Full Name</label>
+                      <input
+                        type="text"
+                        id="name"
+                        class="form-control"
+                        placeholder="Enter name"
+                        required
+                      />
+                    </div>
+
+                    <div class="mb-3 col-md-6">
+                      <label class="form-label">Gender</label>
+                      <select id="gender" class="form-select" required>
+                        <option value="">Select gender</option>
+                        <option value="MALE">Male</option>
+                        <option value="FEMALE">Female</option>
+                        <option value="OTHER">Other</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <!-- DOB + Mobile -->
+                  <div class="row">
+                    <div class="mb-3 col-md-6">
+                      <label class="form-label">Date of Birth</label>
+                      <input
+                        type="date"
+                        id="dob"
+                        class="form-control"
+                        required
+                      />
+                    </div>
+
+                    <div class="mb-3 col-md-6">
+                      <label class="form-label">Mobile No</label>
+                      <input
+                        type="tel"
+                        id="mobile"
+                        class="form-control"
+                        placeholder="10-digit mobile"
+                        required
+                      />
+                    </div>
+                  </div>
+
+                  <!-- Email -->
+                  <div class="mb-3">
+                    <label class="form-label">Email ID</label>
+                    <input
+                      type="email"
+                      id="email"
+                      class="form-control"
+                      placeholder="you@example.com"
+                      required
+                    />
+                  </div>
+
+                  <!-- Address -->
+                  <div class="mb-3">
+                    <label class="form-label">Address</label>
+                    <textarea
+                      id="address"
+                      class="form-control"
+                      rows="2"
+                      placeholder="Enter address"
+                      required
+                    ></textarea>
+                  </div>
+
+                  <!-- Password + Confirm Password -->
+                  <div class="row">
+                    <div class="mb-3 col-md-6">
+                      <label class="form-label">Password</label>
+                      <input
+                        type="password"
+                        id="password"
+                        class="form-control"
+                        placeholder="Create password"
+                        required
+                      />
+                    </div>
+
+                    <div class="mb-3 col-md-6">
+                      <label class="form-label">Confirm Password</label>
+                      <input
+                        type="password"
+                        id="cpassword"
+                        class="form-control"
+                        placeholder="Re-enter password"
+                        required
+                      />
+                    </div>
+                  </div>
+
+                  <!-- Submit -->
+                  <div class="d-grid mb-3">
+                    <button type="button" id="btn" class="btn btn-primary">
+                      Register
+                    </button>
+                  </div>
+
+                  <div class="text-center">
+                    <span class="text-muted small">
+                      Already have an account?
+                      <a href="/login" class="text-decoration-none">Login</a>
+                    </span>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <p class="text-center text-light small mt-3 mb-0">
+              © 2025 MediSync Smart Clinic
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- validation script (keeps your existing logic, with slight improvements) -->
+    <script>
+      document.getElementById("btn").onclick = () => {
+        const name = document.querySelector("#name").value.trim();
+        const gender = document.querySelector("#gender").value;
+        const dob = document.querySelector("#dob").value;
+        const mobile = document.querySelector("#mobile").value.trim();
+        const email = document.querySelector("#email").value.trim();
+        const address = document.querySelector("#address").value.trim();
+        const pass = document.querySelector("#password").value.trim();
+        const cpass = document.querySelector("#cpassword").value.trim();
+
+        const msgEl = document.getElementById("msg");
+        msgEl.classList.remove("text-danger", "text-success");
+        msgEl.textContent = "";
+
+        // REGEX
+        const nameRegex = /^[A-Za-z ]{2,}$/;
+        const mobileRegex = /^[6-9][0-9]{9}$/;
+        const emailRegex = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
+        const passRegex =
+          /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@#$*\-^]).{6,12}$/;
+
+        let msg = "";
+
+        if (!nameRegex.test(name)) {
+          msg = "Invalid name";
+          msgEl.classList.add("text-danger");
+        } else if (!gender) {
+          msg = "Please select gender";
+          msgEl.classList.add("text-danger");
+        } else if (!dob) {
+          msg = "Please select date of birth";
+          msgEl.classList.add("text-danger");
+        } else if (!mobileRegex.test(mobile)) {
+          msg = "Invalid mobile number";
+          msgEl.classList.add("text-danger");
+        } else if (!emailRegex.test(email)) {
+          msg = "Invalid email ID";
+          msgEl.classList.add("text-danger");
+        } else if (address.length < 5) {
+          msg = "Address is too short";
+          msgEl.classList.add("text-danger");
+        } else if (!passRegex.test(pass)) {
+          msg =
+            "Weak password (needs uppercase, lowercase, number, special character)";
+          msgEl.classList.add("text-danger");
+        } else if (pass !== cpass) {
+          msg = "Passwords do not match";
+          msgEl.classList.add("text-danger");
+        } else {
+          // success — you can send data to backend here
+          msg = "Registration Successful!";
+          msgEl.classList.add("text-success");
+
+          // Example: POST to backend (uncomment and set correct API)
+          /*
+          fetch('/register', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name, gender, dob, mobile, email, address, password: pass })
+          }).then(r => r.json()).then(data => {
+            // handle response
+          });
+          */
+        }
+
+        msgEl.innerHTML = msg;
+      };
+    </script>
+  </body>
+</html>
